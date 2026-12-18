@@ -155,6 +155,55 @@
     player.addEventListener('close', function () { screen_.innerHTML = ''; });
   }
 
+  /* cards that lean toward the pointer (mouse only) */
+  if (!calm && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    all('[data-tilt]').forEach(function (el) {
+      var face = el.querySelector('.x-pro__tilt, .x-cost__card, .x-call__win') || el, wait = false, at;
+      var most = el.tagName === 'LI' ? 9 : 6;
+      el.addEventListener('pointermove', function (e) {
+        at = e;
+        if (wait) return;
+        wait = true;
+        requestAnimationFrame(function () {
+          wait = false;
+          if (!at) return;
+          var r = el.getBoundingClientRect(), x = (at.clientX - r.left) / r.width, y = (at.clientY - r.top) / r.height;
+          face.style.setProperty('--ry', ((x - .5) * 2 * most).toFixed(2) + 'deg');
+          face.style.setProperty('--rx', ((.5 - y) * 2 * most).toFixed(2) + 'deg');
+          el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+          el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        });
+      });
+      el.addEventListener('pointerleave', function () {
+        at = null;
+        face.style.removeProperty('--rx');
+        face.style.removeProperty('--ry');
+      });
+    });
+  }
+
+  /* the price figures roll into place */
+  all('[data-roll]').forEach(function (box) {
+    if (calm || !('IntersectionObserver' in window)) return;
+    var text = box.textContent, strips = [], n = 0;
+    box.textContent = '';
+    text.split('').forEach(function (c) {
+      if (!/\d/.test(c)) { box.appendChild(document.createTextNode(c)); return; }
+      var cell = document.createElement('i'), strip = document.createElement('i');
+      cell.className = 'x-num';
+      strip.textContent = '0\n1\n2\n3\n4\n5\n6\n7\n8\n9';
+      strip.style.setProperty('--j', n++);
+      cell.appendChild(strip);
+      box.appendChild(cell);
+      strips.push([strip, Number(c)]);
+    });
+    new IntersectionObserver(function (es, io) {
+      if (!es[0].isIntersecting) return;
+      strips.forEach(function (s) { s[0].style.translate = '0 ' + (-s[1] * 1.15) + 'em'; });
+      io.disconnect();
+    }, { threshold: .6 }).observe(box);
+  });
+
   /* visit: the two cards arrive; today and open or closed follow Montreal time */
   all('[data-appt]').forEach(function (box) {
     var map = box.querySelector('.x-appt__map'), use = box.querySelector('.x-appt__use'), copy = box.querySelector('.x-appt__copy');
