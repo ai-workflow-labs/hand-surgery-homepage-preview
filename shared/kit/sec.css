@@ -1177,3 +1177,7 @@ html:not(.x-js) .x-note button{display:none}
 .x-pick2::after{top:50%;margin-top:-12px}
 }
 @media (prefers-reduced-motion:reduce){.x-est__track i,.x-est__name.flip{animation:none}}
+/* bigger association logos; "cover" trims only the blank sides of each file */
+.x-assoc li{height:84px}
+.x-assoc img{width:100%;max-width:255px;height:clamp(56px,6.4vw,80px);max-height:none;object-fit:cover}
+@media (max-width:860px){.x-assoc li{height:76px}.x-assoc img{height:min(68px,17.5vw)}}
