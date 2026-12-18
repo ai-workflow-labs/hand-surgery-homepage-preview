@@ -351,54 +351,97 @@
     });
   }
 
-  /* reviews: a deck that turns; drag, arrows, dots or a side card move it */
+  /* reviews: a stack of cards; the front one is thrown off and the next one writes itself in */
   all('[data-deck]').forEach(function (deck) {
-    var stage = deck.querySelector('.x-deck__stage'), cards = all('.x-deck__card', stage), dots = all('[data-go]', deck),
-      pause = deck.querySelector('[data-pause]'), n = cards.length, at = 0, timer = 0, held = false, over = false, seen = false, down = null, dragged = false;
-    deck.classList.add('is-3d');
+    var stage = deck.querySelector('.x-deck__stage'), cards = all('.x-deck__card', stage),
+      pause = deck.querySelector('[data-pause]'), now = deck.querySelector('.x-deck__count b'), bar = deck.querySelector('.x-deck__bar i'),
+      n = cards.length, at = 0, timer = 0, held = false, over = false, seen = false, down = null, dx = 0;
+    deck.classList.add('is-stack');
+    cards.forEach(function (c) {
+      c.addEventListener('animationend', function (e) {
+        if (e.target !== c) return;
+        c.classList.remove('is-thrown', 'is-returning');
+        c.style.removeProperty('--dx'); c.style.removeProperty('--r');
+      });
+      if (calm) return;
+      var q = c.querySelector('blockquote'), words = q.textContent.split(/([ \t\n]+)/), step = Math.min(14, 700 / words.length), i = 0;
+      q.textContent = '';
+      words.forEach(function (w, k) {
+        if (k % 2) { q.appendChild(document.createTextNode(w)); return; }
+        var span = document.createElement('span');
+        span.textContent = w;
+        span.style.animationDelay = Math.round(140 + i++ * step) + 'ms';
+        q.appendChild(span);
+      });
+    });
+    function paint() {
+      cards.forEach(function (c, k) {
+        var p = (k - at + n) % n;
+        c.setAttribute('data-pos', p > 2 ? 'out' : p);
+        c.setAttribute('aria-hidden', p !== 0);
+      });
+      now.textContent = ('0' + (at + 1)).slice(-2);
+    }
     function arm() {
       clearTimeout(timer);
+      bar.style.animation = 'none';
       if (calm || held || over || !seen || document.hidden) return;
-      timer = setTimeout(function () { show(at + 1); }, Math.min(14000, 4500 + cards[at].textContent.length * 22));
+      var ms = Math.min(7000, 2200 + cards[at].textContent.length * 8);
+      void bar.offsetWidth;
+      bar.style.animation = 'x-fillx ' + ms + 'ms linear forwards';
+      timer = setTimeout(function () { next(-1); }, ms);
     }
-    function show(i) {
-      at = (i % n + n) % n;
-      cards.forEach(function (c, k) {
-        var p = ((k - at) % n + n) % n;
-        if (p > n / 2) p -= n;
-        c.setAttribute('data-pos', Math.abs(p) > 2 ? 'out' : p);
-        c.setAttribute('aria-current', p === 0);
-      });
-      dots.forEach(function (d, k) { d.setAttribute('aria-current', k === at); });
-      stage.style.removeProperty('--tx'); stage.style.removeProperty('--ty');
-      arm();
+    function move(card, name, side) {
+      if (calm) { card.style.removeProperty('--dx'); card.style.removeProperty('--r'); return; }
+      cards.forEach(function (c) { c.classList.remove('is-thrown', 'is-returning'); });
+      void card.offsetWidth;
+      card.style.setProperty('--fly', side);
+      card.classList.add(name);
     }
-    /* the deck is as tall as its longest review, so none is ever cut */
+    function next(side) { var old = cards[at]; at = (at + 1) % n; paint(); move(old, 'is-thrown', side); arm(); }
+    function prev() { at = (at - 1 + n) % n; paint(); move(cards[at], 'is-returning', -1); arm(); }
+    /* the stack is as tall as its longest review, so none is ever cut */
     function fit() {
       var tallest = 0;
       cards.forEach(function (c) { c.style.height = 'auto'; tallest = Math.max(tallest, c.offsetHeight); c.style.height = ''; });
-      stage.style.height = Math.max(window.innerWidth > 860 ? 380 : 420, tallest) + 'px';
+      stage.style.height = Math.max(400, tallest) + 'px';
     }
+    paint();
     fit();
     window.addEventListener('resize', fit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    show(0);
-    deck.querySelector('[data-prev]').addEventListener('click', function () { show(at - 1); });
-    deck.querySelector('[data-next]').addEventListener('click', function () { show(at + 1); });
-    dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); }); });
-    cards.forEach(function (c, k) { c.addEventListener('click', function () { if (!dragged && k !== at) show(k); }); });
+    deck.querySelector('[data-prev]').addEventListener('click', prev);
+    deck.querySelector('[data-next]').addEventListener('click', function () { next(-1); });
     stage.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); next(-1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
     });
-    stage.addEventListener('pointerdown', function (e) { down = e.clientX; dragged = false; });
-    window.addEventListener('pointerup', function (e) {
+    /* drag the front card away */
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.button || !cards[at].contains(e.target)) return;
+      down = e.clientX; dx = 0;
+      clearTimeout(timer);
+      bar.style.animation = 'none';
+    });
+    window.addEventListener('pointermove', function (e) {
       if (down === null) return;
-      var dx = e.clientX - down;
-      down = null;
-      if (Math.abs(dx) > 45) { dragged = true; show(at + (dx < 0 ? 1 : -1)); }
+      dx = e.clientX - down;
+      if (calm) return;
+      cards[at].classList.add('is-dragging');
+      cards[at].style.setProperty('--dx', dx + 'px');
+      cards[at].style.setProperty('--r', (dx / 40).toFixed(2) + 'deg');
     });
-    window.addEventListener('pointercancel', function () { down = null; });
+    function drop(cancelled) {
+      if (down === null) return;
+      down = null;
+      var c = cards[at];
+      c.classList.remove('is-dragging');
+      if (!cancelled && Math.abs(dx) > 70) { next(dx < 0 ? -1 : 1); return; }
+      c.style.removeProperty('--dx'); c.style.removeProperty('--r');
+      arm();
+    }
+    window.addEventListener('pointerup', function () { drop(false); });
+    window.addEventListener('pointercancel', function () { drop(true); });
     pause.addEventListener('click', function () {
       held = !held;
       pause.setAttribute('aria-pressed', held);
@@ -406,15 +449,18 @@
       arm();
     });
     if (calm) pause.hidden = true;
+    function level() { stage.style.removeProperty('--tx'); stage.style.removeProperty('--ty'); }
     stage.addEventListener('pointerenter', function () { over = true; arm(); });
-    stage.addEventListener('pointerleave', function () { over = false; stage.style.removeProperty('--tx'); stage.style.removeProperty('--ty'); arm(); });
+    stage.addEventListener('pointerleave', function () { over = false; level(); arm(); });
     stage.addEventListener('focus', function () { over = true; arm(); });
     stage.addEventListener('blur', function () { over = false; arm(); });
     if (!calm && matchMedia('(hover: hover)').matches) {
       stage.addEventListener('pointermove', function (e) {
         var b = stage.getBoundingClientRect();
-        stage.style.setProperty('--tx', ((.5 - (e.clientY - b.top) / b.height) * 6).toFixed(2) + 'deg');
-        stage.style.setProperty('--ty', (((e.clientX - b.left) / b.width - .5) * 8).toFixed(2) + 'deg');
+        stage.style.setProperty('--tx', ((.5 - (e.clientY - b.top) / b.height) * 4).toFixed(2) + 'deg');
+        stage.style.setProperty('--ty', (((e.clientX - b.left) / b.width - .5) * 6).toFixed(2) + 'deg');
+        stage.style.setProperty('--mx', (e.clientX - b.left) + 'px');
+        stage.style.setProperty('--my', (e.clientY - b.top) + 'px');
       });
     }
     document.addEventListener('visibilitychange', arm);
