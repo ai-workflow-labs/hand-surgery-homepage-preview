@@ -1168,20 +1168,10 @@ html:not(.x-js) .x-note button{display:none}
 .x-pro{max-width:none}
 .x-pro__stage{justify-self:start;max-width:520px}
 }
-@media (min-width:1025px){
-.x-enq{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"head form" "reach form";column-gap:clamp(32px,5vw,72px);row-gap:28px;align-items:start}
-.x-enq .x-enq__head{grid-area:head;margin:0}
-.x-enq .x-ask{grid-area:form}
-.x .x-enq .x-reach{grid-area:reach;grid-template-columns:minmax(0,1fr);margin:0}
-}
 .x.x-cta{padding-top:clamp(40px,3.4vw,56px)}
 @media (min-width:521px) and (max-width:880px){.x-pro__body{max-width:none}}
 @media (min-width:521px) and (max-width:860px){.x-est,.x-call{max-width:none}}
 @media (min-width:881px) and (max-width:1279px){.x-pro__stage.in .x-pro__plate--b,.x-pro__stage:hover .x-pro__plate--b{transform:translateZ(-36px) translate(-2px,10px) rotate(-3deg)}}
-@media (min-width:521px) and (max-width:1024px){
-.x .x-enq .x-reach{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.x .x-enq .x-reach__book{grid-column:1/-1}
-}
 
 /* questions: a help card that stays in view, one card per question */
 .x-help{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(32px,5vw,72px);align-items:start}
@@ -1239,4 +1229,38 @@ html:not(.x-js) .x-note button{display:none}
 .x .x-help__side h2{order:0;margin:0}
 .x-help__list{order:1}
 .x-help__card{order:2}
+}
+
+/* contact: heading on top, then the form and one contact card of the same height */
+.x-enq{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.x-enq .x-enq__head{margin:0 0 12px}
+.x .x-enq .x-reach{display:flex;flex-direction:column;gap:12px;margin:0;padding:clamp(16px,2vw,24px);border-radius:30px;background:#fff;box-shadow:0 60px 80px -56px rgb(11 37 52/.45),0 0 0 1px rgb(11 37 52/.06)}
+.x .x-enq .x-reach>div:not(.x-reach__book){position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:84px;padding:14px 18px 14px 82px;border-radius:20px;background:#F5F9FC;box-shadow:inset 0 0 0 1px #E3EDF3;transition:translate .25s cubic-bezier(.2,.7,.2,1),background .25s,box-shadow .25s}
+.x .x-enq .x-reach>div:not(.x-reach__book):hover{translate:0 -3px;background:#fff;box-shadow:inset 0 0 0 1px #3896CC,0 24px 30px -24px rgb(23 87 126/.6)}
+.x-enq .x-reach>div:not(.x-reach__book)::before,.x-enq .x-reach>div:not(.x-reach__book)::after{content:"";position:absolute;left:18px;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:15px}
+.x-enq .x-reach>div:not(.x-reach__book)::before{background:linear-gradient(135deg,#276FA0,#0097B2);box-shadow:0 14px 18px -12px rgb(0 151 178/.9);transition:rotate .35s cubic-bezier(.3,1.6,.5,1)}
+.x-enq .x-reach>div:not(.x-reach__book)::after{background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") center/22px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") center/22px no-repeat}
+.x-enq .x-reach>div:nth-child(2)::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18v12H3zM3 7l9 7 9-7'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18v12H3zM3 7l9 7 9-7'/%3E%3C/svg%3E")}
+.x-enq .x-reach>div:not(.x-reach__book):hover::before{rotate:-8deg}
+.x .x-enq .x-reach a:not(.x-btn){overflow-wrap:anywhere}
+.x .x-enq .x-reach a:not(.x-btn)::after{content:"";position:absolute;inset:0}
+.x .x-enq .x-reach__book{display:block;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.x .x-enq .x-reach__book .x-btn{justify-content:center;width:100%;margin:0;min-height:54px}
+@media (min-width:600px) and (max-width:1024px){
+.x .x-enq .x-reach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.x .x-enq .x-reach__book{grid-column:1/-1}
+}
+@media (min-width:1025px){
+.x-enq{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-areas:"head head" "form reach";align-items:stretch}
+.x-enq .x-enq__head{grid-area:head;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:16px clamp(28px,5vw,72px);align-items:end}
+.x .x-enq .x-enq__head h2{margin:0}
+.x-enq .x-ask{grid-area:form}
+.x .x-enq .x-reach{grid-area:reach}
+}
+@media (min-width:1025px) and (max-width:1199px){.x-enq{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+@media (max-width:360px){
+.x .x-enq .x-reach{padding:10px}
+.x .x-enq .x-reach>div:not(.x-reach__book){padding:12px 8px 12px 56px}
+.x-enq .x-reach>div:not(.x-reach__book)::before,.x-enq .x-reach>div:not(.x-reach__book)::after{left:10px;width:36px;height:36px;margin-top:-18px;border-radius:12px}
+.x .x-enq .x-reach a:not(.x-btn){font-size:.9375rem}
 }
