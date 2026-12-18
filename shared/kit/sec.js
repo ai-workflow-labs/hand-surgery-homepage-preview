@@ -66,6 +66,57 @@
     }
   });
 
+  /* conditions: plays through on wide screens while in view; a click picks one */
+  all('[data-show]').forEach(function (box) {
+    var rows = all('article', box), shots = all('figure', box), frame = box.querySelector('.x-show__frame'), now = 0;
+    function set(i) {
+      if (i === now) return;
+      shots.forEach(function (f) { f.classList.remove('prev'); });
+      shots[now].classList.remove('on');
+      shots[now].classList.add('prev');
+      void shots[i].offsetWidth;
+      shots[i].classList.add('on');
+      rows.forEach(function (r, k) {
+        r.classList.toggle('on', k === i);
+        r.querySelector('button').setAttribute('aria-expanded', k === i);
+      });
+      now = i;
+    }
+    var intent;
+    rows.forEach(function (r, i) {
+      r.addEventListener('click', function () { set(i); });
+      r.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(intent);
+        intent = setTimeout(function () { set(i); }, 90);
+      });
+      r.addEventListener('pointerleave', function () { clearTimeout(intent); });
+    });
+    /* equal text blocks: the row under the pointer stays under it while others fold */
+    function level() {
+      var texts = rows.map(function (r) { return r.querySelector('p'); });
+      texts.forEach(function (t) { t.style.minHeight = ''; });
+      var tall = Math.max.apply(null, texts.map(function (t) { return t.offsetHeight; }));
+      texts.forEach(function (t) { t.style.minHeight = tall + 'px'; });
+    }
+    level();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(level);
+    addEventListener('resize', level);
+    box.addEventListener('animationend', function (e) { if (e.animationName === 'x-fill') set((now + 1) % rows.length); });
+    if (calm) return;
+    if ('IntersectionObserver' in window && matchMedia('(min-width: 861px)').matches) {
+      new IntersectionObserver(function (es) { box.classList.toggle('live', es[0].isIntersecting); }, { threshold: .4 }).observe(box);
+    }
+    if (matchMedia('(hover: hover)').matches) {
+      frame.addEventListener('pointermove', function (e) {
+        var r = frame.getBoundingClientRect();
+        frame.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 5).toFixed(2) + 'deg');
+        frame.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 6).toFixed(2) + 'deg');
+      });
+      frame.addEventListener('pointerleave', function () { frame.style.setProperty('--rx', '0deg'); frame.style.setProperty('--ry', '0deg'); });
+    }
+  });
+
   /* "Read more" only where a review is cut off */
   function readers() {
     all('.x-read').forEach(function (b) {
