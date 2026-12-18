@@ -410,7 +410,7 @@ body.o3 .page{box-shadow:none;border-radius:0}
 .x-show__bar{position:absolute;left:14px;top:20px;bottom:20px;width:3px;border-radius:3px;background:#D9E6EE;overflow:hidden;opacity:0;transition:opacity .3s}
 .x-show article.on .x-show__bar{opacity:1}
 .x-show__bar::after{content:"";position:absolute;inset:0;background:linear-gradient(#0097B2,#276FA0);transform-origin:top}
-.x-show.live article.on .x-show__bar::after{animation:x-fill 4s linear}
+.x-show.live article.on .x-show__bar::after{animation:x-fill 2.5s linear}
 /* while someone is pointing at it or tabbing through it, the chosen row stays put */
 .x-show.live:has(:focus-visible) article.on .x-show__bar::after{animation:none}
 @media (hover:hover){.x-show.live:hover article.on .x-show__bar::after{animation:none}}
