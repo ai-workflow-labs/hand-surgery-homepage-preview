@@ -236,6 +236,15 @@
     }, { threshold: .5 }).observe(slip);
   });
 
+  /* a soft light follows the pointer across a card */
+  all('[data-spot]').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
   /* visit: the two cards arrive; today and open or closed follow Montreal time */
   all('[data-appt]').forEach(function (box) {
     var map = box.querySelector('.x-appt__map'), use = box.querySelector('.x-appt__use'), copy = box.querySelector('.x-appt__copy');
