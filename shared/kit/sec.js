@@ -354,7 +354,7 @@
   /* reviews: a stack of cards; the front one is thrown off and the next one writes itself in */
   all('[data-deck]').forEach(function (deck) {
     var stage = deck.querySelector('.x-deck__stage'), cards = all('.x-deck__card', stage),
-      pause = deck.querySelector('[data-pause]'), now = deck.querySelector('.x-deck__count b'), bar = deck.querySelector('.x-deck__bar i'),
+      pause = deck.querySelector('[data-pause]'), dots = all('[data-go]', deck),
       n = cards.length, at = 0, timer = 0, held = false, over = false, seen = false, down = null, dx = 0;
     deck.classList.add('is-stack');
     cards.forEach(function (c) {
@@ -380,13 +380,15 @@
         c.setAttribute('data-pos', p > 2 ? 'out' : p);
         c.setAttribute('aria-hidden', p !== 0);
       });
-      now.textContent = ('0' + (at + 1)).slice(-2);
+      dots.forEach(function (d, k) { d.setAttribute('aria-current', k === at); });
     }
+    function stop() { dots.forEach(function (d) { d.firstChild.style.animation = 'none'; }); }
     function arm() {
       clearTimeout(timer);
-      bar.style.animation = 'none';
+      stop();
       if (calm || held || over || !seen || document.hidden) return;
       var ms = Math.min(7000, 2200 + cards[at].textContent.length * 8);
+      var bar = dots[at].firstChild;
       void bar.offsetWidth;
       bar.style.animation = 'x-fillx ' + ms + 'ms linear forwards';
       timer = setTimeout(function () { next(-1); }, ms);
@@ -408,6 +410,12 @@
     }
     paint();
     fit();
+    dots.forEach(function (d, k) {
+      d.addEventListener('click', function () {
+        if (k === at) return;
+        var old = cards[at]; at = k; paint(); move(old, 'is-thrown', -1); arm();
+      });
+    });
     window.addEventListener('resize', fit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     deck.querySelector('[data-prev]').addEventListener('click', prev);
@@ -421,7 +429,7 @@
       if (e.button || !cards[at].contains(e.target)) return;
       down = e.clientX; dx = 0;
       clearTimeout(timer);
-      bar.style.animation = 'none';
+      stop();
     });
     window.addEventListener('pointermove', function (e) {
       if (down === null) return;
