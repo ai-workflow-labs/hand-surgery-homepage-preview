@@ -204,6 +204,38 @@
     }, { threshold: .6 }).observe(box);
   });
 
+  /* price: the slip follows the chosen procedure, and hands it to the enquiry form */
+  all('[data-est]').forEach(function (box) {
+    var name = box.querySelector('.x-est__name'), slip = box.querySelector('.x-est__slip');
+    function replay(el, c) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
+    function pick() { return box.querySelector('input[name="estimate"]:checked'); }
+    box.addEventListener('change', function (e) {
+      if (e.target.name !== 'estimate') return;
+      name.textContent = e.target.value;
+      replay(name, 'flip');
+      replay(slip, 'ticking');
+    });
+    box.querySelector('.x-est__go').addEventListener('click', function () {
+      var chosen = pick(), msg = document.getElementById('f-msg2');
+      all('.x-ask input[name="cond"]').forEach(function (r) {
+        if (!chosen || r.value !== chosen.value) return;
+        r.checked = true;
+        r.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      if (msg && !msg.value) {
+        msg.value = 'I would like an individualized estimate.';
+        msg.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+    if (pick()) name.textContent = pick().value;
+    if (!('IntersectionObserver' in window)) { slip.classList.add('ticking'); return; }
+    new IntersectionObserver(function (es, io) {
+      if (!es[0].isIntersecting) return;
+      slip.classList.add('ticking');
+      io.disconnect();
+    }, { threshold: .5 }).observe(slip);
+  });
+
   /* visit: the two cards arrive; today and open or closed follow Montreal time */
   all('[data-appt]').forEach(function (box) {
     var map = box.querySelector('.x-appt__map'), use = box.querySelector('.x-appt__use'), copy = box.querySelector('.x-appt__copy');
