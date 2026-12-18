@@ -140,6 +140,21 @@
     });
   });
 
+  /* the surgeon video plays in a window on the page; without script the card is a plain link */
+  var watch = document.querySelector('[data-yt]'), player = document.querySelector('.x-player');
+  if (watch && player && player.showModal) {
+    var screen_ = player.querySelector('div');
+    watch.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      screen_.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + watch.getAttribute('data-yt') + '?autoplay=1&rel=0" title="Hand Surgery Montreal - Chirurgie de la main Montreal" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+      player.showModal();
+    });
+    player.querySelector('button').addEventListener('click', function () { player.close(); });
+    player.addEventListener('click', function (e) { if (e.target === player) player.close(); });
+    player.addEventListener('close', function () { screen_.innerHTML = ''; });
+  }
+
   /* moving rows and columns: a second copy makes the loop seamless */
   if (!calm) {
     all('[data-marquee],[data-vmarquee]').forEach(function (m) {
