@@ -1,0 +1,261 @@
+/* Sections that carry the live homepage wording. One set of markup, a different layout per option (body.o1 ... body.o5).
+   Self-contained, because option 2 does not load kit.css. */
+.lv{--h:#0B2534;--t:#43596A;--card:#fff;--r:24px;position:relative;padding-block:clamp(56px,6.5vw,104px);color:var(--t)}
+.lv .wrap{width:min(100% - 2*clamp(20px,5vw,56px),1200px);max-width:none;padding-inline:0;margin-inline:auto;display:block}
+.lv h2{color:var(--h);font-size:clamp(1.625rem,1.1rem + 1.7vw,2.5rem);line-height:1.18;margin:0;text-wrap:balance}
+.lv h3{color:var(--h);margin:0;font-size:1.125rem}
+.lv p,.lv figure,.lv ul,.lv dl,.lv dd,.lv blockquote{margin:0;padding:0}
+.lv ul{list-style:none}
+.lv img{display:block;max-width:100%}
+.lv a{color:inherit;text-decoration:none}
+.lv .i{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lv .star{width:1em;height:1em;fill:#F2B33D;flex:none}
+.lv .stars{display:inline-flex;gap:2px}
+.lv .btn .i{color:inherit}
+.lv .btn:not(.btn--solid){color:#fff}
+
+/* claims */
+.lv-claims__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 48px;margin-bottom:40px}
+.lv-claims__top h2{max-width:18em}
+.lv-claims__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lv-claims__list li{position:relative;overflow:hidden;border-radius:var(--r);background:var(--card);isolation:isolate}
+.lv-claims__list figure{overflow:hidden}
+.lv-claims__list img{width:100%;height:100%;object-fit:cover;transition:scale 1s cubic-bezier(.16,1,.3,1)}
+.lv-claims__list li:hover img{scale:1.07}
+.lv-claims__list a{display:inline-block;margin-top:8px;font-weight:600;font-size:.9375rem}
+
+/* video */
+.lv-video__grid.wrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.lv-video__frame{aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:#0B2534;box-shadow:0 40px 70px -40px rgb(11 37 52 / .6);width:100%;max-width:320px}
+.lv-video__frame iframe{width:100%;height:100%;border:0;display:block}
+.lv-video__copy{display:grid;gap:18px;max-width:58ch}
+.lv-video__copy strong{color:var(--h)}
+
+/* online consultation */
+.lv-consult__box{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border-radius:calc(var(--r) + 8px);overflow:hidden;background:radial-gradient(90% 140% at 0 0,#276FA0,#0B2534 72%);color:#CFE2EF}
+.lv .lv-consult__box>div{padding:clamp(28px,4.5vw,60px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px}
+.lv .lv-consult__box h2{color:#fff}
+.lv .lv-consult__box .btn{background:#fff;color:#0B2534;box-shadow:none;white-space:normal;text-align:left;height:auto;min-height:52px}
+.lv .lv-consult__box .btn::before{display:none}
+.lv-consult__box figure{position:relative;min-height:300px}
+.lv-consult__box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 25%}
+
+/* reviews */
+.lv-reviews h2{margin-bottom:36px}
+.lv-rv{columns:3;column-gap:16px}
+.lv-rv figure{break-inside:avoid;margin:0 0 16px;padding:26px 28px;border-radius:var(--r);background:var(--card);box-shadow:0 24px 46px -38px rgb(11 37 52 / .6),0 0 0 1px rgb(39 111 160 / .08);display:grid;gap:14px;transition:translate .45s cubic-bezier(.16,1,.3,1)}
+.lv-rv figure:hover{translate:0 -5px}
+.lv-rv blockquote{color:#0B2534;line-height:1.68;font-size:.9688rem}
+
+/* reclaim */
+.lv-reclaim__card{position:relative;display:grid;align-items:end;min-height:540px;border-radius:calc(var(--r) + 8px);overflow:hidden;isolation:isolate}
+.lv-reclaim figure{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#0B2534}
+.lv-reclaim figure img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.18 - var(--p,1)*.18))}
+.lv-reclaim figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(6 26 39 / .94),rgb(6 26 39 / .7) 46%,rgb(6 26 39 / .12))}
+.lv-reclaim__copy{padding:clamp(28px,5vw,64px);max-width:720px;display:grid;justify-items:start;gap:18px;color:#D6E6F0}
+.lv .lv-reclaim__copy h2{color:#fff;font-size:clamp(1.75rem,1.1rem + 2.1vw,2.875rem)}
+
+/* associations */
+.lv-assoc{text-align:center}
+.lv-assoc h2{margin-bottom:34px}
+.lv-assoc ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.lv-assoc li{background:#fff;border-radius:var(--r);height:128px;display:grid;place-items:center;padding:20px;box-shadow:0 24px 46px -38px rgb(11 37 52 / .6),0 0 0 1px rgb(39 111 160 / .1);transition:translate .45s cubic-bezier(.16,1,.3,1)}
+.lv-assoc li:hover{translate:0 -6px}
+.lv-assoc img{max-height:84px;width:auto;max-width:100%;object-fit:contain}
+
+/* contact */
+.lv-contact__grid.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"info form" "hours map";gap:20px;align-items:stretch}
+.lv-contact__info{grid-area:info;display:flex;flex-direction:column;gap:24px;padding-block:8px;padding-right:clamp(0px,3vw,40px)}
+.lv-contact dl{display:grid;gap:18px}
+.lv-contact dt{font-size:.8125rem;font-weight:600;color:var(--h);opacity:.75;margin-bottom:2px}
+.lv-contact dd{color:var(--h);font-size:1.0625rem}
+.lv-follow{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:auto!important;font-weight:600;color:var(--h)}
+.lv-follow span{opacity:.7;font-weight:500}
+.lv-form{grid-area:form;background:#fff;color:#43596A;border-radius:var(--r);padding:clamp(22px,3vw,36px);box-shadow:0 34px 60px -44px rgb(11 37 52 / .7),0 0 0 1px rgb(39 111 160 / .1);align-self:start}
+.lv-form .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lv-form .f-cond,.lv-form .f-msg,.lv-form button{grid-column:1/-1}
+.lv-form button{width:100%;border:0;cursor:pointer;font-family:inherit}
+.lv-form button.btn--solid{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:99px;font-weight:600}
+.lv-form .fld,.formbox .fld{display:grid;gap:6px;min-width:0}
+.lv-form label{font-size:.8125rem;font-weight:600}
+.lv-form input,.lv-form select,.lv-form textarea{width:100%;height:48px;border:1px solid #CFDEE7;background:#fff;color:#0B2534;border-radius:12px;padding:0 14px;font:inherit}
+.lv-form textarea{height:96px;padding:12px 14px;resize:vertical}
+.lv-form .err{display:none;font-size:.8125rem;color:#B42318}
+.lv-form .bad input,.lv-form .bad select{border-color:#B42318}
+.lv-form .bad .err{display:block}
+.lv-form .done{display:none;color:#0B2534;font-weight:600}
+.lv-form.sent .done{display:block}.lv-form.sent .fields{display:none}
+.lv-hours,.lv-map{background:var(--card);border-radius:var(--r);padding:26px 28px;box-shadow:0 0 0 1px rgb(39 111 160 / .12)}
+.lv-hours{grid-area:hours}.lv-map{grid-area:map;display:flex;flex-direction:column}
+.lv-hours h3,.lv-map h3{margin-bottom:14px}
+.lv-hours table{width:100%;border-collapse:collapse;font-size:.9688rem}
+.lv-hours th{text-align:left;font-weight:500}.lv-hours td{text-align:right;color:var(--h);font-weight:600;font-variant-numeric:tabular-nums}
+.lv-hours th,.lv-hours td{padding:9px 0}
+.lv-hours tr+tr{box-shadow:0 -1px rgb(39 111 160 / .14)}
+.lv-map iframe{flex:1;width:100%;min-height:260px;border:0;border-radius:16px}
+
+/* footer legal */
+.lv-legal{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;font-size:.8125rem;line-height:1.6;opacity:.8;padding-block:12px;width:100%}
+.lv-legal p{margin:0}.lv-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* message box in the hero form */
+.formbox textarea{width:100%;height:48px;border:1px solid #CFDEE7;background:#fff;color:#0B2534;border-radius:var(--fr,10px);padding:11px 14px;font:inherit;resize:vertical}
+.formbox textarea:focus,.lv-form textarea:focus{border-color:#3896CC;outline:2px solid rgb(56 150 204 / .35)}
+.formbox .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.formbox .fields>:not(.f-email):not(.f-phone){grid-column:1/-1}
+.formbox .fields .fld{align-content:start}
+.consult__sub{font-size:.9375rem;color:#BFD3E0;margin:6px 0 0}
+.consult__msg textarea{width:100%;height:58px;margin-top:10px;padding:22px 15px 4px;border:0;border-radius:var(--r-sm,12px);font:inherit;color:#0B2534;resize:vertical}
+.consult__msg label{top:17px!important}
+
+/* header dropdowns */
+.lv-dd{position:relative;display:inline-block}
+.lv-dd>a{display:inline-flex!important;align-items:center;gap:6px}
+.lv-dd>a i{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;rotate:45deg;translate:0 -2px}
+.lv-dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px}
+.lv-dd>div{position:absolute;z-index:60;left:-16px;top:calc(100% + 16px);min-width:250px;padding:8px;border-radius:18px;background:#fff;box-shadow:0 30px 60px -24px rgb(11 37 52 / .5);opacity:0;visibility:hidden;translate:0 8px;transition:opacity .3s,translate .4s cubic-bezier(.16,1,.3,1),visibility .3s;text-align:left}
+.lv-dd:hover>div,.lv-dd:focus-within>div{opacity:1;visibility:visible;translate:0 0}
+
+/* ---------- option 1: dark navy, light panels, photo cards ---------- */
+.o1 .lv{--r:28px}
+.o1 .lv-claims,.o1 .lv-reviews,.o1 .lv-assoc{background:#F3F8FB;border-radius:36px;margin-inline:10px}
+.o1 .lv-video,.o1 .lv-contact{--h:#fff;--t:#B9CCD8}
+.o1 .lv-contact{--card:rgb(255 255 255 / .06)}
+.o1 .lv-contact__info{--h:#fff}.o1 .lv-hours,.o1 .lv-map{box-shadow:0 0 0 1px rgb(255 255 255 / .12)}
+.o1 .lv-claims__list li{aspect-ratio:4/5;display:flex;align-items:flex-end;color:#D6E6F0;box-shadow:0 40px 60px -40px rgb(11 37 52 / .8)}
+.o1 .lv-claims__list figure{position:absolute;inset:0;z-index:-1}
+.o1 .lv-claims__list figure::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(6 26 39 / .95),rgb(6 26 39 / .35) 45%,transparent 70%)}
+.o1 .lv-claims__list li>div{padding:28px}
+.o1 .lv-claims__list h3{color:#fff;font-size:clamp(1.25rem,1rem + .8vw,1.75rem)}
+.o1 .lv-claims__list a{margin-top:14px;padding:10px 18px;border-radius:99px;background:rgb(255 255 255 / .16);backdrop-filter:blur(10px);color:#fff;transition:background .35s,color .35s}
+.o1 .lv-claims__list a:hover{background:#fff;color:#0B2534}
+.o1 .lv-reclaim{padding-top:0}
+.o1 .lv-contact{padding-bottom:40px}
+
+/* ---------- option 2: clean clinical, three columns with round photos ---------- */
+.o2 .lv{--r:18px}
+.o2 .lv-claims{background:#0B2534;--h:#fff;--t:#CFE2EF;--card:transparent}
+.o2 .lv-claims__list li{display:flex;gap:18px;align-items:center;border-radius:0}
+.o2 .lv-claims__list figure{width:96px;height:96px;border-radius:50%;flex:none}
+.o2 .lv-claims__list a{color:#A8D8F2}
+.o2 .lv-video,.o2 .lv-reviews,.o2 .lv-contact{background:#F3F8FB}
+.o2 .lv-rv{columns:4}
+.o2 .lv-reclaim__card{grid-template-columns:1fr 1fr;align-items:center;background:#0B2534;min-height:460px}
+.o2 .lv-reclaim figure{left:50%}.o2 .lv-reclaim figure::after{background:linear-gradient(90deg,#0B2534,transparent 40%)}
+
+/* ---------- option 3: editorial rows ---------- */
+.o3 .lv{--r:20px}
+.o3 .lv-claims__list{grid-template-columns:1fr;gap:12px}
+.o3 .lv-claims__list{counter-reset:c}
+.o3 .lv-claims__list li{counter-increment:c;display:grid;grid-template-columns:auto minmax(0,1fr) clamp(120px,22vw,280px);align-items:center;gap:clamp(16px,4vw,56px);padding:12px 12px 12px 32px;background:#F1F7FB;transition:background .4s}
+.o3 .lv-claims__list li::before{content:"0" counter(c);font-size:clamp(1.5rem,1rem + 1.6vw,2.5rem);font-weight:700;color:#276FA0}
+.o3 .lv-claims__list li:hover{background:#E3F1FA}
+.o3 .lv-claims__list li>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px}
+.o3 .lv-claims__list h3{font-size:clamp(1.25rem,1rem + 1vw,2rem)}
+.o3 .lv-claims__list a{margin:0}
+.o3 .lv-claims__list figure{order:1;height:132px;border-radius:14px}
+.o3 .lv-video{background:#F6FAFC}
+.o3 .lv-video__grid.wrap{grid-template-columns:minmax(0,1fr) minmax(0,320px)}.o3 .lv-video__frame{order:2}
+.o3 .lv-rv{columns:auto;display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:6px 30px;scrollbar-width:thin}
+.o3 .lv-rv figure{flex:0 0 min(390px,84vw);scroll-snap-align:start;margin:0}
+.o3 .lv-reclaim__card{min-height:500px}
+.o3 .lv-contact{background:#F6FAFC}
+.o3 .lv-contact__grid.wrap{grid-template-areas:"form info" "hours map"}
+.o3 .lv-contact__info{padding:8px 0 8px clamp(0px,3vw,40px)}
+
+/* ---------- option 4: centred, round shapes ---------- */
+.o4 .lv{--r:36px}
+.o4 .lv h2{text-align:center}
+.o4 .lv-claims__top{flex-direction:column;text-align:center}
+.o4 .lv-claims__list li{text-align:center;background:none;overflow:visible}
+.o4 .lv-claims__list figure{width:min(260px,100%);aspect-ratio:1;border-radius:50%;margin:0 auto 20px;box-shadow:0 30px 50px -30px rgb(11 37 52 / .6)}
+.o4 .lv-claims__list h3{font-size:1.5rem}
+.o4 .lv-video__grid.wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
+.o4 .lv-video{background:#fff}
+.o4 .lv-rv{columns:2;max-width:980px;margin-inline:auto}
+.o4 .lv-rv figure{justify-items:center;text-align:center;padding:34px 38px}
+.o4 .lv-reclaim__card{justify-items:center;align-items:center;text-align:center;border-radius:clamp(36px,24vw,300px) clamp(36px,24vw,300px) 36px 36px;min-height:620px}
+.o4 .lv-reclaim figure::after{background:rgb(6 26 39 / .72)}
+.o4 .lv-reclaim__copy{justify-items:center;padding-top:110px}
+.o4 .lv-assoc li{height:150px;border-radius:99px}
+.o4 .lv-contact__grid.wrap{max-width:980px}
+.o4 .lv-contact__grid.wrap{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"info info" "form form" "hours map"}
+.o4 .lv-contact__info{align-items:center;text-align:center;padding:0}
+.o4 .lv-contact dl{grid-template-columns:repeat(3,auto);gap:18px 48px}
+
+/* ---------- option 5: calm mist and white ---------- */
+.o5 .lv{--r:20px}
+.o5 .lv-claims__list li{box-shadow:0 0 0 1px #E1EAF0;padding:8px}
+.o5 .lv-claims__list figure{aspect-ratio:4/3;border-radius:14px}
+.o5 .lv-claims__list li>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:20px 14px 14px}
+.o5 .lv-claims__list h3{font-size:1.25rem;font-weight:500}
+.o5 .lv-claims__list a{margin:0;padding:8px 16px;border-radius:99px;background:#F3F7F9;color:#276FA0}
+.o5 .lv-video{background:#F3F7F9}
+.o5 .lv-reviews__in.wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,64px);align-items:start}
+.o5 .lv-reviews h2{position:sticky;top:120px;margin:0}
+.o5 .lv-rv{columns:2}
+.o5 .lv-rv figure{background:#F3F7F9;box-shadow:none}
+.o5 .lv-reclaim__card{align-items:end;padding:16px}
+.o5 .lv-reclaim figure::after{background:linear-gradient(0deg,rgb(6 26 39 / .35),transparent 50%)}
+.o5 .lv-reclaim__copy{background:#fff;color:#43596A;border-radius:18px;padding:32px;max-width:640px}
+.o5 .lv .lv-reclaim__copy h2{color:#0B2534;font-size:clamp(1.5rem,1.1rem + 1.2vw,2.125rem)}
+.o5 .lv-assoc{background:#F3F7F9}
+.o5 .lv-contact__grid.wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .lv-rv,.o2 .lv-rv,.o5 .lv-rv{columns:2}
+  .o5 .lv-reviews__in.wrap{grid-template-columns:1fr}.o5 .lv-reviews h2{position:static}
+}
+@media (max-width:860px){
+  .lv-claims__list,.o1 .lv-claims__list{grid-template-columns:1fr}
+  .o1 .lv-claims__list li{aspect-ratio:4/3}
+  .o5 .lv-claims__list figure{aspect-ratio:16/10}
+  .lv-video__grid.wrap,.o3 .lv-video__grid.wrap{grid-template-columns:1fr;justify-items:center}
+  .o3 .lv-video__frame{order:0}
+  .lv-consult__box{grid-template-columns:1fr}.lv-consult__box figure{min-height:280px;order:-1}
+  .lv-contact__grid.wrap,.o3 .lv-contact__grid.wrap,.o4 .lv-contact__grid.wrap,.o5 .lv-contact__grid.wrap{grid-template-columns:1fr;grid-template-areas:"info" "form" "hours" "map"}
+  .lv-contact__info,.o3 .lv-contact__info{padding:0}
+  .o4 .lv-contact dl{grid-template-columns:1fr}
+  .lv-assoc ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .o2 .lv-reclaim__card{grid-template-columns:1fr;padding-top:240px}.o2 .lv-reclaim figure{left:0;bottom:auto;height:280px}.o2 .lv-reclaim figure::after{background:linear-gradient(0deg,#0B2534,transparent 60%)}
+  .lv-reclaim figure::after{background:rgb(6 26 39 / .78)}
+}
+@media (max-width:640px){
+  .lv-rv,.o2 .lv-rv,.o4 .lv-rv,.o5 .lv-rv{columns:1}
+  .o3 .lv-claims__list li{grid-template-columns:auto minmax(0,1fr);padding:16px 20px}
+  .o3 .lv-claims__list figure{display:none}
+  .o1 .lv-claims,.o1 .lv-reviews,.o1 .lv-assoc{border-radius:28px;margin-inline:6px}
+  .lv-form .fields{grid-template-columns:1fr}
+  .o4 .lv-reclaim__card{border-radius:80px 80px 28px 28px}
+}
+
+/* ---------- laptops and desktops: at 100% zoom, the size that was seen at 110% ---------- */
+@media (min-width:1280px){
+  html{font-size:110%}
+  .wrap,.lv .wrap{width:min(100% - 112px,1320px)}
+  .o1 .top{width:min(100% - 28px,1300px);height:74px}
+  .o1 .hero__in{grid-template-columns:minmax(0,1fr) 428px}
+  .o2{--wrap:1400px}
+  .o3 .hero__in{grid-template-columns:minmax(0,1fr) 430px}
+  .o4 .hero__in{grid-template-columns:minmax(0,1fr) 440px}
+  .o5 .hero__in{grid-template-columns:minmax(0,1fr) 430px}
+}
+
+/* the hero form has five fields now: keep it compact so it fits on one screen */
+@media (min-width:861px){
+  .formbox .fields{gap:8px;margin-top:12px}
+  .formbox .fld{gap:3px}
+  .formbox .fld label{font-size:.75rem}
+  .formbox .fld input,.formbox .fld select,.formbox textarea{height:42px}
+  .formbox .btn{height:48px}
+  .formbox h2+p{font-size:.8125rem}
+  .o4 .formbox{padding:20px 28px;border-radius:36px}
+  .o4 .hero__in{padding-block:104px 56px}
+  .o5 .formbox{padding:18px 24px 12px}
+  .o5 .hero__in{padding-block:18px}
+}
+
+.o3 .pr__say{font-size:clamp(1.125rem,.95rem + .6vw,1.5rem);line-height:1.6;max-width:46em;margin-inline:auto;font-weight:500}
+.o5 .lv-claims__list li>div{flex-direction:column;align-items:flex-start}
+.o5 .nav .lv-dd>a{display:flex!important;position:relative;z-index:1}
